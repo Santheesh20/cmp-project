@@ -1,0 +1,456 @@
+/* ===================== DASHBOARD LAYOUT ===================== */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #f9fafc, #eef2f3);
+  color: #333;
+}
+
+/* ===================== SIDE MENU ===================== */
+.side-menu {
+  width: 235px;
+  padding: 25px 20px;
+  background: linear-gradient(180deg, #f36161, #d65b5b);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+  animation: slideInLeft 0.6s ease-out;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.side-menu h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  animation: fadeInDown 0.8s ease-in;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.side-menu button {
+  margin-bottom: 15px;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.6s ease-in;
+}
+
+.side-menu button:nth-child(2) { animation-delay: 0.1s; }
+.side-menu button:nth-child(3) { animation-delay: 0.2s; }
+.side-menu button:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.side-menu button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateX(6px);
+}
+
+.side-menu button.active {
+  background-color: #fff;
+  color: #fa3737;
+  font-weight: 700;
+}
+
+.side-menu button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.side-menu button:active::after {
+  width: 200%;
+  height: 200%;
+  transition: 0s;
+}
+
+/* ===================== MAIN CONTENT ===================== */
+.main-content {
+  flex: 1;
+  margin-left: 240px;
+  padding: 40px;
+  background-color: #fafafa;
+  min-height: 100vh;
+  overflow-x: auto;
+  overflow-y: auto;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+  animation: fadeInContent 0.8s ease-in;
+}
+
+@keyframes fadeInContent {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================== HEADERS ===================== */
+h1 {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+
+  /* Gradient text */
+  background: linear-gradient(90deg, #f75959, #ed8484, #d04747);
+  -webkit-background-clip: text;      
+  -webkit-text-fill-color: transparent; 
+  background-clip: text;              
+  color: transparent;                 
+
+  animation: slideFadeDown 0.8s ease-out;
+  margin-bottom: 30px;
+}
+
+h1::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f75959, #f75959, #f75959);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  animation: expandUnderline 1s ease-out forwards 0.6s;
+}
+
+@keyframes slideFadeDown {
+  from { opacity: 0; transform: translateY(-25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes expandUnderline {
+  from { width: 0; opacity: 0.3; }
+  to { width: 180px; opacity: 1; }
+}
+
+h2 {
+  margin-top: 30px;
+  margin-bottom: 15px;
+  color: #1d3c6a;
+  text-shadow: 1px 1px 2px rgba(0, 128, 128, 0.2);
+  font-size: 22px;
+}
+
+/* ===================== TABLE STYLES ===================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  color: black;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+
+table:hover {
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px 18px;
+  text-align: left;
+  font-size: 15px;
+}
+
+th {
+  background: linear-gradient(90deg, #ed8484, #e56a6a);
+  color: #fff;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+td {
+  background-color: #fff;
+}
+
+tr:nth-child(even) td { background-color: #f9f9f9; }
+tr:hover td { background-color: #ffe8e8; }
+
+/* ===================== TABLE BUTTONS ===================== */
+.main-content table td button {
+  padding: 6px 12px !important;
+  font-size: 14px !important;
+  border-radius: 5px !important;
+  margin-right: 5px !important;
+  min-width: 70px !important;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.main-content table td button.edit { background-color: #4caf50 !important; }
+.main-content table td button.edit:hover { background-color: #43a047 !important; transform: scale(1.05); }
+.main-content table td button.delete { background-color: #f44336 !important; }
+.main-content table td button.delete:hover { background-color: #e53935 !important; transform: scale(1.05); }
+
+/* ===================== CUSTOMERS SECTION ===================== */
+.customers-section {
+  background: linear-gradient(135deg, #fef9f0, #ffe8e8);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: background 0.5s ease, transform 0.3s ease;
+}
+
+.customers-section:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #fff5f0, #ffdede);
+}
+
+/* ======== ADD CUSTOMER BUTTON ======== */
+.add-customer-btn {
+  background: linear-gradient(135deg, #ff7b7b, #ff5252); 
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(255, 83, 83, 0.4);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.add-customer-btn:hover {
+  background: linear-gradient(135deg, #ff5252, #ff7b7b);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 83, 83, 0.5);
+}
+
+.add-customer-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 12px rgba(255, 83, 83, 0.4);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.add-customer-btn.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* ======== MODAL STYLES ======== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-box {
+  background: #ffffff;
+  width: 90%;
+  max-width: 600px;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  position: relative;
+  overflow-y: auto;
+  max-height: 85vh;
+  animation: slideUp 0.35s ease;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #444;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  color: #000;
+  transform: scale(1.2);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+/* ===================== COLUMN FILTER CHECKBOXES ===================== */
+.column-filters {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 10px 15px;
+  background: linear-gradient(135deg, #ffe8e8, #fff5f0);
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  align-items: center;
+}
+
+.column-filters label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+.column-filters input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #f44336; /* Matches delete button for consistency */
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.column-filters input[type="checkbox"]:hover {
+  transform: scale(1.2);
+}
+
+/* ===================== TABLE UPDATE ANIMATION ===================== */
+.table tr {
+  transition: all 0.3s ease;
+}
+
+.table tr.hidden {
+  opacity: 0;
+  transform: translateX(-20px);
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  pointer-events: none;
+}
+/* ===================== TABLE HEADER CHECKBOX STYLING ===================== */
+.table thead th {
+  position: relative;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.table thead th input[type="checkbox"] {
+  position: relative;
+  display: block;
+  margin: 6px auto 0 auto;
+  width: 16px;
+  height: 16px;
+  accent-color: #ff5252;
+  cursor: pointer;
+  border: 1.5px solid #fff;
+  border-radius: 4px;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 0 4px rgba(255, 82, 82, 0.2);
+}
+
+.table thead th input[type="checkbox"]:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 6px rgba(255, 82, 82, 0.5);
+}
+
+.table thead th input[type="checkbox"]:checked {
+  background-color: #ff5252;
+  border-color: #ff5252;
+  box-shadow: 0 0 6px rgba(255, 82, 82, 0.4);
+}
+
+.table thead th label {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 2px;
+  color: #fff;
+}
+/* ===================== ROW CHECKBOXES ===================== */
+.row-toggle {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  cursor: pointer;
+  accent-color:#ff5252; /* green like edit button for distinction */
+  vertical-align: middle;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.row-toggle:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 4px rgba(76, 175, 80, 0.3);
+}
+
+.row-toggle:checked {
+  background-color: #ff5252;
+  border-color: #ff5252;
+  box-shadow: 0 0 4px rgba(251, 112, 81, 0.4);
+}
+
+
+
+

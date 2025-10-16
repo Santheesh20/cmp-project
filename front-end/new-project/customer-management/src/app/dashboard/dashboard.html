@@ -1,0 +1,149 @@
+<h1>CUSTOMER MANAGEMENT PORTAL</h1>
+<div class="dashboard-container">
+
+  <!-- Side Menu -->
+  <div class="side-menu">
+    <button (click)="showSection('customers')">Customers</button>
+    <button (click)="showSection('plans')">Plans</button>
+    <button (click)="showSection('payments')">Payments</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- ================= CUSTOMERS SECTION ================= -->
+    <div *ngIf="currentSection() === 'customers'">
+      <h2>Customers</h2>
+
+      <div class="add-btn-container">
+        <button class="add-customer-btn pulse" (click)="goToAddCustomer()">+ Add Customer</button>
+      </div>
+
+      <!-- ADD CUSTOMER MODAL -->
+      <div class="modal-overlay" *ngIf="showAddCustomer" (click)="closeModals()">
+        <div class="modal-box" (click)="$event.stopPropagation()">
+          <button class="close-btn" (click)="closeModals()"> × </button>
+          <app-add-customer (customerAdded)="reloadCustomers($event)"></app-add-customer>
+        </div>
+      </div>
+
+      <!-- EDIT CUSTOMER MODAL -->
+      <div class="modal-overlay" *ngIf="showEditCustomer" (click)="closeModals()">
+        <div class="modal-box" (click)="$event.stopPropagation()">
+          <button class="close-btn" (click)="closeModals()">×</button>
+          <app-edit-customer
+            [customer]="selectedCustomer"
+            (customerUpdated)="reloadEditedCustomer($event)">
+          </app-edit-customer>
+        </div>
+      </div>
+
+      <!-- Customer Table -->
+      <table class="table">
+        <thead>
+          <tr>
+            <th *ngIf="columnVisibility.SNo">S.No</th>
+            <th *ngIf="columnVisibility.ID">
+              ID <input type="checkbox" [(ngModel)]="columnVisibility.ID" class="col-toggle" />
+            </th>
+            <th *ngIf="columnVisibility.Name">
+              Name <input type="checkbox" [(ngModel)]="columnVisibility.Name" class="col-toggle" />
+            </th>
+            <th *ngIf="columnVisibility.Phone">
+              Phone <input type="checkbox" [(ngModel)]="columnVisibility.Phone" class="col-toggle" />
+            </th>
+            <th *ngIf="columnVisibility.Email">
+              Email <input type="checkbox" [(ngModel)]="columnVisibility.Email" class="col-toggle" />
+            </th>
+            <th *ngIf="columnVisibility.Type">
+              Type <input type="checkbox" [(ngModel)]="columnVisibility.Type" class="col-toggle" />
+            </th>
+            <th *ngIf="columnVisibility.State">
+              State <input type="checkbox" [(ngModel)]="columnVisibility.State" class="col-toggle" />
+            </th>
+            <th *ngIf="columnVisibility.District">
+              District <input type="checkbox" [(ngModel)]="columnVisibility.District" class="col-toggle" />
+            </th>
+            <th *ngIf="columnVisibility.City">
+              City <input type="checkbox" [(ngModel)]="columnVisibility.City" class="col-toggle" />
+            </th>
+            <th *ngIf="columnVisibility.Pincode">
+              Pincode <input type="checkbox" [(ngModel)]="columnVisibility.Pincode" class="col-toggle" />
+            </th>
+            <th *ngIf="columnVisibility.ISO_Date">
+              ISO Date <input type="checkbox" [(ngModel)]="columnVisibility.ISO_Date" class="col-toggle" />
+            </th>
+            <th *ngIf="columnVisibility.Actions">
+              Actions <input type="checkbox" [(ngModel)]="columnVisibility.Actions" class="col-toggle" />
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of customers(); let i = index" [hidden]="!rowVisibility[i]">
+            <td *ngIf="columnVisibility.SNo">{{ i + 1 }}</td>
+            <td *ngIf="columnVisibility.ID">{{ c._id }}</td>
+            <td *ngIf="columnVisibility.Name">{{ c.User_name }}</td>
+            <td *ngIf="columnVisibility.Phone">{{ c.Phone }}</td>
+            <td *ngIf="columnVisibility.Email">{{ c.Email }}</td>
+            <td *ngIf="columnVisibility.Type">{{ c.Customer_Type }}</td>
+            <td *ngIf="columnVisibility.State">{{ c.Address?.State }}</td>
+            <td *ngIf="columnVisibility.District">{{ c.Address?.District }}</td>
+            <td *ngIf="columnVisibility.City">{{ c.Address?.City }}</td>
+            <td *ngIf="columnVisibility.Pincode">{{ c.Address?.Pincode }}</td>
+            <td *ngIf="columnVisibility.ISO_Date">{{ c.ISO_Date | date:'yyyy-MM-dd' }}</td>
+            <td *ngIf="columnVisibility.Actions">
+              <button class="edit" (click)="goToEditCustomer(c)">Edit</button>
+              <button class="delete" (click)="deleteCustomer(c)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================= PLANS SECTION ================= -->
+    <div *ngIf="currentSection() === 'plans'">
+      <h2>Plans</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Plan Name</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of plans(); let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ p.name || p.Plan_Name }}</td>
+            <td>{{ p.price || p.Price }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================= PAYMENTS SECTION ================= -->
+    <div *ngIf="currentSection() === 'payments'">
+      <h2>Payments</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Customer</th>
+            <th>Plan</th>
+            <th>Amount</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let pay of payments(); let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ getCustomerName(pay.customerId) }}</td>
+            <td>{{ getPlanName(pay.planId) }}</td>
+            <td>{{ pay.amountPaid || pay.Amount }}</td>
+            <td>{{ pay.paymentDate | date:'yyyy-MM-dd' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

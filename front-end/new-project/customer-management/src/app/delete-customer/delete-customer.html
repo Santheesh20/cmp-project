@@ -1,0 +1,14 @@
+<h2>Delete Customer</h2>
+
+<div *ngIf="customer">
+  <p><strong>Name:</strong> {{ customer.User_name }}</p>
+  <p><strong>Phone:</strong> {{ customer.Phone }}</p>
+  <p><strong>Email:</strong> {{ customer.Email }}</p>
+
+  <button (click)="deleteCustomer()">Delete</button>
+  <p style="color: green;">{{ message }}</p>
+</div>
+
+<div *ngIf="!customer">
+  <p>No customer selected.</p>
+</div>
