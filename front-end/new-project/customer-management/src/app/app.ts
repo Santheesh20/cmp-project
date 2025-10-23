@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { routes } from './app.routes';
-import { FormsModule } from '@angular/forms';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterModule,FormsModule],
-  template: `<router-outlet></router-outlet>` // shows dashboard automatically
+  imports: [CommonModule, RouterOutlet],
+  template: `<router-outlet></router-outlet>`
 })
-export class App { }
+export class App {}

@@ -5,6 +5,7 @@
   font-family: "Poppins", Arial, sans-serif;
   background: linear-gradient(135deg, #f9fafc, #eef2f3);
   color: #333;
+  position: relative;
 }
 
 /* ===================== SIDE MENU ===================== */
@@ -135,14 +136,11 @@ h1 {
   text-transform: uppercase;
   letter-spacing: 2px;
   position: relative;
-
-  /* Gradient text */
   background: linear-gradient(90deg, #f75959, #ed8484, #d04747);
   -webkit-background-clip: text;      
   -webkit-text-fill-color: transparent; 
   background-clip: text;              
   color: transparent;                 
-
   animation: slideFadeDown 0.8s ease-out;
   margin-bottom: 30px;
 }
@@ -152,22 +150,16 @@ h1::after {
   position: absolute;
   bottom: -8px;
   left: 50%;
-  width: 0;
+  width: 180px;
   height: 4px;
   background: linear-gradient(90deg, #f75959, #f75959, #f75959);
   border-radius: 2px;
   transform: translateX(-50%);
-  animation: expandUnderline 1s ease-out forwards 0.6s;
 }
 
 @keyframes slideFadeDown {
   from { opacity: 0; transform: translateY(-25px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes expandUnderline {
-  from { width: 0; opacity: 0.3; }
-  to { width: 180px; opacity: 1; }
 }
 
 h2 {
@@ -182,7 +174,7 @@ h2 {
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 30px;
+  margin-bottom: 15px;
   color: black;
   background-color: #fff;
   border-radius: 10px;
@@ -234,6 +226,39 @@ tr:hover td { background-color: #ffe8e8; }
 .main-content table td button.delete { background-color: #f44336 !important; }
 .main-content table td button.delete:hover { background-color: #e53935 !important; transform: scale(1.05); }
 
+/* ===================== PAGINATION ===================== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 15px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border: 1px solid #ed8484;
+  border-radius: 5px;
+  background: #fff;
+  color: #d65b5b;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover {
+  background: linear-gradient(90deg, #ed8484, #f75959);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.pagination button.active {
+  background: linear-gradient(90deg, #f75959, #ed8484);
+  color: #fff;
+  cursor: default;
+}
+
 /* ===================== CUSTOMERS SECTION ===================== */
 .customers-section {
   background: linear-gradient(135deg, #fef9f0, #ffe8e8);
@@ -282,175 +307,309 @@ tr:hover td { background-color: #ffe8e8; }
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.03); }
 }
-
-.add-customer-btn.pulse {
-  animation: pulse 2s infinite;
+/* ===================== DASHBOARD LAYOUT ===================== */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Poppins", Arial, sans-serif;  
+  background: linear-gradient(135deg, #f9fafc, #eef2f3);
+  color: #333;
+  position: relative;
 }
 
-/* ======== MODAL STYLES ======== */
+/* ===================== SIDE MENU ===================== */
+.side-menu {
+  width: 235px;
+  padding: 25px 20px;
+  background: linear-gradient(180deg, #f36161, #d65b5b);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+  animation: slideInLeft 0.6s ease-out;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.side-menu button.active { background-color: #fff; color: #fa3737; font-weight: 700; }
+
+/* ===================== MAIN CONTENT ===================== */
+.main-content { 
+  flex: 1; 
+  margin-left: 240px; 
+  padding: 40px; 
+  background-color: #fafafa; 
+  min-height: 100vh; 
+  overflow-x: auto; 
+  overflow-y: auto; 
+  border-top-left-radius: 20px; 
+  border-bottom-left-radius: 20px; 
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.05); 
+  animation: fadeInContent 0.8s ease-in; 
+}
+
+.main-content.blur { filter: blur(4px); pointer-events: none; transition: filter 0.3s; }
+
+/* ===================== MODAL ===================== */
 .modal-overlay {
   position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(5px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 999;
-  animation: fadeIn 0.3s ease;
+  top:0; left:0; width:100%; height:100%;
+  background-color: rgba(0,0,0,0.25);
+  backdrop-filter: blur(4px);
+  display: flex; justify-content:center; align-items:center;
+  z-index: 1000;
 }
 
 .modal-box {
-  background: #ffffff;
-  width: 90%;
-  max-width: 600px;
-  padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-  position: relative;
-  overflow-y: auto;
-  max-height: 85vh;
-  animation: slideUp 0.35s ease;
+  background:#fff; border-radius:15px; padding:25px 30px;
+  min-width:400px; max-width:600px; width:90%;
+  position:relative; box-shadow:0 8px 30px rgba(0,0,0,0.25);
+  animation: modalFadeIn 0.3s ease-out;
 }
+
+@keyframes modalFadeIn { from { opacity:0; transform:scale(0.95);} to{opacity:1; transform:scale(1);} }
 
 .close-btn {
-  position: absolute;
-  top: 12px;
-  right: 18px;
-  background: transparent;
-  border: none;
-  font-size: 28px;
-  color: #444;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.close-btn:hover {
-  color: #000;
-  transform: scale(1.2);
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from { transform: translateY(50px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-/* ===================== COLUMN FILTER CHECKBOXES ===================== */
-.column-filters {
-  margin-bottom: 20px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 10px 15px;
-  background: linear-gradient(135deg, #ffe8e8, #fff5f0);
-  border-radius: 12px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-  align-items: center;
-}
-
-.column-filters label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #444;
-  cursor: pointer;
-  user-select: none;
+  position:absolute; top:12px; right:12px; background:#ff5252; color:#fff;
+  border:none; font-size:20px; font-weight:700; border-radius:50%;
+  width:32px; height:32px; cursor:pointer; display:flex; align-items:center; justify-content:center;
   transition: all 0.3s ease;
 }
 
-.column-filters input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  accent-color: #f44336; /* Matches delete button for consistency */
-  cursor: pointer;
-  transition: transform 0.2s ease;
+.close-btn:hover { background:#ff7b7b; transform:scale(1.1); }
+/* ================= MENU TOGGLE FUNCTIONALITY ================= */
+.side-menu {
+  transition: transform 0.4s ease, opacity 0.4s ease;
 }
 
-.column-filters input[type="checkbox"]:hover {
-  transform: scale(1.2);
-}
-
-/* ===================== TABLE UPDATE ANIMATION ===================== */
-.table tr {
-  transition: all 0.3s ease;
-}
-
-.table tr.hidden {
+.side-menu.hidden {
+  transform: translateX(-100%);
   opacity: 0;
-  transform: translateX(-20px);
-  height: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: none !important;
+}
+
+.main-content {
+  transition: all 0.4s ease;
+}
+
+.main-content.fullscreen {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* ================= MENU TOGGLE BUTTON ================= */
+.menu-toggle-btn {
+  position: fixed;
+  top: 20px;
+  left: 250px;
+  z-index: 200;
+  background: linear-gradient(135deg, #f36161, #d65b5b);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.menu-toggle-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #d65b5b, #f36161);
+}
+
+.main-content.fullscreen .menu-toggle-btn {
+  left: 20px;
+}
+.editable-name {
+  cursor: pointer;
+  color: #f36161;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color 0.3s;
+}
+
+.editable-name:hover {
+  color: #d65b5b;
+}
+
+.profile-container {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  z-index: 300;
+}
+
+.profile-btn {
+  background: linear-gradient(135deg, #f36161, #d65b5b);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+}
+
+.profile-btn:hover { transform: scale(1.05); }
+
+.profile-dropdown {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.profile-dropdown.show { display: flex; }
+
+.profile-dropdown button {
+  background: none;
+  border: none;
+  padding: 12px 20px;
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-dropdown button:hover { background: #f36161; color: #fff; }
+.profile-container {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  z-index: 300;
+}
+
+.profile-btn {
+  background: linear-gradient(135deg, #f36161, #d65b5b);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 200px;
+  padding: 10px;
+}
+
+.profile-dropdown.show { display: flex; }
+
+.profile-dropdown button {
+  background: none;
+  border: none;
+  padding: 10px;
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-dropdown button:hover { background: #f36161; color: #fff; }
+
+.change-password-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.change-password-section input {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.change-password-section button {
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.search-container {
+  text-align: right;
+  margin-bottom: 10px;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.search-container input {
+  width: 260px;
+  padding: 8px 35px 8px 12px;
+  border: 1px solid #444;
+  border-radius: 25px;
+  font-size: 14px;
+  background-color: #1e1e1e;
+  color: #f1f1f1;
+  transition: all 0.3s ease;
+  outline: none;
+  box-shadow: 0 0 6px rgba(47, 48, 48, 0.15);
+}
+
+/* Hover and Focus Effects */
+.search-container input:hover {
+  box-shadow: 0 0 10px rgba(0, 255, 150, 0.3);
+}
+
+.search-container input:focus {
+  border-color: #00ff99;
+  box-shadow: 0 0 15px rgba(0, 255, 150, 0.6);
+  background-color: #b0a4a4;
+  transform: scale(1.02);
+}
+
+/* Subtle Search Icon Effect */
+.search-container::after {
+  content: "🔍";
+  position: absolute;
+  right: 15px;
+  font-size: 18px;
+  color: #00ff99;
+  opacity: 0.8;
   pointer-events: none;
 }
-/* ===================== TABLE HEADER CHECKBOX STYLING ===================== */
-.table thead th {
-  position: relative;
-  vertical-align: middle;
-  text-align: center;
+
+/* Keep your actions row aligned */
+.actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
 }
-
-.table thead th input[type="checkbox"] {
-  position: relative;
-  display: block;
-  margin: 6px auto 0 auto;
-  width: 16px;
-  height: 16px;
-  accent-color: #ff5252;
-  cursor: pointer;
-  border: 1.5px solid #fff;
-  border-radius: 4px;
-  transition: all 0.25s ease-in-out;
-  box-shadow: 0 0 4px rgba(255, 82, 82, 0.2);
-}
-
-.table thead th input[type="checkbox"]:hover {
-  transform: scale(1.2);
-  box-shadow: 0 0 6px rgba(255, 82, 82, 0.5);
-}
-
-.table thead th input[type="checkbox"]:checked {
-  background-color: #ff5252;
-  border-color: #ff5252;
-  box-shadow: 0 0 6px rgba(255, 82, 82, 0.4);
-}
-
-.table thead th label {
-  font-size: 13px;
-  font-weight: 600;
-  display: block;
-  margin-bottom: 2px;
-  color: #fff;
-}
-/* ===================== ROW CHECKBOXES ===================== */
-.row-toggle {
-  width: 16px;
-  height: 16px;
-  margin-right: 6px;
-  cursor: pointer;
-  accent-color:#ff5252; /* green like edit button for distinction */
-  vertical-align: middle;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.row-toggle:hover {
-  transform: scale(1.2);
-  box-shadow: 0 0 4px rgba(76, 175, 80, 0.3);
-}
-
-.row-toggle:checked {
-  background-color: #ff5252;
-  border-color: #ff5252;
-  box-shadow: 0 0 4px rgba(251, 112, 81, 0.4);
-}
-
-
-
-

@@ -1,88 +1,85 @@
 <h1>CUSTOMER MANAGEMENT PORTAL</h1>
-<div class="dashboard-container">
 
-  <!-- Side Menu -->
-  <div class="side-menu">
-    <button (click)="showSection('customers')">Customers</button>
-    <button (click)="showSection('plans')">Plans</button>
-    <button (click)="showSection('payments')">Payments</button>
+<div class="dashboard-container">
+  <!-- ================= MENU TOGGLE BUTTON ================= -->
+  <button class="menu-toggle-btn" (click)="toggleMenu()">☰</button>
+
+  <!-- ================= SIDE MENU ================= -->
+  <div class="side-menu" [class.hidden]="menuHidden">
+    <button (click)="showSection('customers')" [class.active]="currentSection() === 'customers'">Customers</button>
+    <button (click)="showSection('plans')" [class.active]="currentSection() === 'plans'">Plans</button>
+    <button (click)="showSection('payments')" [class.active]="currentSection() === 'payments'">Payments</button>
+    <button>Notification</button>
+    <button>Service issues</button>
+    <button>Settings</button>
   </div>
 
-  <!-- Main Content -->
-  <div class="main-content">
+  <!-- ================= PROFILE BUTTON ================= -->
+  <div class="profile-container">
+    <button class="profile-btn" (click)="toggleProfileMenu()">👤</button>
+    <div class="profile-dropdown" [class.show]="profileMenuVisible">
+      <div class="change-password-section">
+        <input type="password" placeholder="New Password" [(ngModel)]="newPassword">
+        <button (click)="changePassword()">Update Password</button>
+      </div>
+      <button (click)="logout()">Logout</button>
+    </div>
+  </div>
 
-    <!-- ================= CUSTOMERS SECTION ================= -->
-    <div *ngIf="currentSection() === 'customers'">
+  <!-- ================= MAIN CONTENT ================= -->
+  <div class="main-content" [class.blur]="showAddCustomer || showEditCustomer" [class.fullscreen]="menuHidden">
+
+    <!-- ========== CUSTOMERS SECTION ========== -->
+    <div *ngIf="currentSection() === 'customers'" class="customers-section">
       <h2>Customers</h2>
 
-      <div class="add-btn-container">
+      <!-- ======= ACTION BAR ======= -->
+      <div class="actions-row">
         <button class="add-customer-btn pulse" (click)="goToAddCustomer()">+ Add Customer</button>
-      </div>
 
-      <!-- ADD CUSTOMER MODAL -->
-      <div class="modal-overlay" *ngIf="showAddCustomer" (click)="closeModals()">
-        <div class="modal-box" (click)="$event.stopPropagation()">
-          <button class="close-btn" (click)="closeModals()"> × </button>
-          <app-add-customer (customerAdded)="reloadCustomers($event)"></app-add-customer>
+        <!-- Search Bar -->
+        <div class="search-container">
+          <input type="text" placeholder="Search by Name, Phone, or Email"
+                 [(ngModel)]="searchQuery" (input)="filterCustomers()" />
         </div>
       </div>
 
-      <!-- EDIT CUSTOMER MODAL -->
-      <div class="modal-overlay" *ngIf="showEditCustomer" (click)="closeModals()">
-        <div class="modal-box" (click)="$event.stopPropagation()">
-          <button class="close-btn" (click)="closeModals()">×</button>
-          <app-edit-customer
-            [customer]="selectedCustomer"
-            (customerUpdated)="reloadEditedCustomer($event)">
-          </app-edit-customer>
+      <!-- ======= COLUMN VISIBILITY CHECKBOXES ======= -->
+      <div class="column-toggle-container">
+        <h3>Show / Hide Columns</h3>
+        <div class="checkbox-list">
+          <label *ngFor="let col of columnList">
+            <input type="checkbox" [(ngModel)]="columnVisibility[col.key]" />
+            {{ col.label }}
+          </label>
         </div>
       </div>
 
-      <!-- Customer Table -->
+      <!-- ======= CUSTOMER TABLE ======= -->
       <table class="table">
         <thead>
           <tr>
             <th *ngIf="columnVisibility.SNo">S.No</th>
-            <th *ngIf="columnVisibility.ID">
-              ID <input type="checkbox" [(ngModel)]="columnVisibility.ID" class="col-toggle" />
-            </th>
-            <th *ngIf="columnVisibility.Name">
-              Name <input type="checkbox" [(ngModel)]="columnVisibility.Name" class="col-toggle" />
-            </th>
-            <th *ngIf="columnVisibility.Phone">
-              Phone <input type="checkbox" [(ngModel)]="columnVisibility.Phone" class="col-toggle" />
-            </th>
-            <th *ngIf="columnVisibility.Email">
-              Email <input type="checkbox" [(ngModel)]="columnVisibility.Email" class="col-toggle" />
-            </th>
-            <th *ngIf="columnVisibility.Type">
-              Type <input type="checkbox" [(ngModel)]="columnVisibility.Type" class="col-toggle" />
-            </th>
-            <th *ngIf="columnVisibility.State">
-              State <input type="checkbox" [(ngModel)]="columnVisibility.State" class="col-toggle" />
-            </th>
-            <th *ngIf="columnVisibility.District">
-              District <input type="checkbox" [(ngModel)]="columnVisibility.District" class="col-toggle" />
-            </th>
-            <th *ngIf="columnVisibility.City">
-              City <input type="checkbox" [(ngModel)]="columnVisibility.City" class="col-toggle" />
-            </th>
-            <th *ngIf="columnVisibility.Pincode">
-              Pincode <input type="checkbox" [(ngModel)]="columnVisibility.Pincode" class="col-toggle" />
-            </th>
-            <th *ngIf="columnVisibility.ISO_Date">
-              ISO Date <input type="checkbox" [(ngModel)]="columnVisibility.ISO_Date" class="col-toggle" />
-            </th>
-            <th *ngIf="columnVisibility.Actions">
-              Actions <input type="checkbox" [(ngModel)]="columnVisibility.Actions" class="col-toggle" />
-            </th>
+            <th *ngIf="columnVisibility.ID">ID</th>
+            <th *ngIf="columnVisibility.Name">Name</th>
+            <th *ngIf="columnVisibility.Phone">Phone</th>
+            <th *ngIf="columnVisibility.Email">Email</th>
+            <th *ngIf="columnVisibility.Type">Type</th>
+            <th *ngIf="columnVisibility.State">State</th>
+            <th *ngIf="columnVisibility.District">District</th>
+            <th *ngIf="columnVisibility.City">City</th>
+            <th *ngIf="columnVisibility.Pincode">Pincode</th>
+            <th *ngIf="columnVisibility.ISO_Date">ISO Date</th>
+            <th *ngIf="columnVisibility.Actions">Actions</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let c of customers(); let i = index" [hidden]="!rowVisibility[i]">
-            <td *ngIf="columnVisibility.SNo">{{ i + 1 }}</td>
+          <tr *ngFor="let c of paginatedFilteredCustomers; let i = index">
+            <td *ngIf="columnVisibility.SNo">{{ (currentPage() - 1) * 10 + i + 1 }}</td>
             <td *ngIf="columnVisibility.ID">{{ c._id }}</td>
-            <td *ngIf="columnVisibility.Name">{{ c.User_name }}</td>
+            <td *ngIf="columnVisibility.Name">
+              <span class="editable-name" (click)="goToEditCustomer(c)">{{ c.User_name }}</span>
+            </td>
             <td *ngIf="columnVisibility.Phone">{{ c.Phone }}</td>
             <td *ngIf="columnVisibility.Email">{{ c.Email }}</td>
             <td *ngIf="columnVisibility.Type">{{ c.Customer_Type }}</td>
@@ -92,15 +89,23 @@
             <td *ngIf="columnVisibility.Pincode">{{ c.Address?.Pincode }}</td>
             <td *ngIf="columnVisibility.ISO_Date">{{ c.ISO_Date | date:'yyyy-MM-dd' }}</td>
             <td *ngIf="columnVisibility.Actions">
-              <button class="edit" (click)="goToEditCustomer(c)">Edit</button>
               <button class="delete" (click)="deleteCustomer(c)">Delete</button>
             </td>
           </tr>
         </tbody>
       </table>
+
+      <!-- ======= PAGINATION ======= -->
+      <div class="pagination">
+        <button (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">Prev</button>
+        <button *ngFor="let page of [].constructor(totalPages); let idx = index"
+                (click)="goToPage(idx + 1)"
+                [class.active]="currentPage() === idx + 1">{{ idx + 1 }}</button>
+        <button (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages">Next</button>
+      </div>
     </div>
 
-    <!-- ================= PLANS SECTION ================= -->
+    <!-- ========== PLANS SECTION ========== -->
     <div *ngIf="currentSection() === 'plans'">
       <h2>Plans</h2>
       <table class="table">
@@ -109,6 +114,9 @@
             <th>S.No</th>
             <th>Plan Name</th>
             <th>Price</th>
+            <th>Duration</th>
+            <th>Features</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody>
@@ -116,12 +124,19 @@
             <td>{{ i + 1 }}</td>
             <td>{{ p.name || p.Plan_Name }}</td>
             <td>{{ p.price || p.Price }}</td>
+            <td>{{ p.duration || p.Duration }}</td>
+            <td>
+              <span *ngFor="let f of (p.features || []); let fi = index">
+                {{ f }}<span *ngIf="fi < (p.features.length - 1)">, </span>
+              </span>
+            </td>
+            <td>{{ p.status || p.Status }}</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <!-- ================= PAYMENTS SECTION ================= -->
+    <!-- ========== PAYMENTS SECTION ========== -->
     <div *ngIf="currentSection() === 'payments'">
       <h2>Payments</h2>
       <table class="table">
@@ -144,6 +159,24 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </div>
+
+  <!-- ================= ADD CUSTOMER MODAL ================= -->
+  <div class="modal-overlay" *ngIf="showAddCustomer" (click)="closeModals()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closeModals()">×</button>
+      <app-add-customer (customerAdded)="reloadCustomers($event)"></app-add-customer>
+    </div>
+  </div>
+
+  <!-- ================= EDIT CUSTOMER MODAL ================= -->
+  <div class="modal-overlay" *ngIf="showEditCustomer" (click)="closeModals()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closeModals()">×</button>
+      <app-edit-customer [customer]="selectedCustomer" 
+                         (customerUpdated)="reloadEditedCustomer($event)">
+      </app-edit-customer>
     </div>
   </div>
 </div>

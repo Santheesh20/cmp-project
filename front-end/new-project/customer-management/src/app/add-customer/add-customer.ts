@@ -16,7 +16,7 @@ export class AddCustomerComponent {
     User_name: '',
     Phone: '',
     Email: '',
-    Customer_Type: '',
+    Customer_Type: '', 
     Address: { State: '', District: '', City: '', Pincode: '' },
     ISO_Date: ''
   };
